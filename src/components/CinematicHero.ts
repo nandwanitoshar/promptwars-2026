@@ -26,6 +26,19 @@ export class CinematicHero {
     const heroUI = createHeroUI();
     this.container.appendChild(heroUI);
 
+    // Smoothly fade out the initial loader once frame 1 is decoded & ready
+    this.loader.onInitialReady(() => {
+      const loaderEl = this.container.querySelector('.hero-initial-loader');
+      if (loaderEl) {
+        loaderEl.classList.add('fade-out');
+        setTimeout(() => {
+          if (loaderEl && loaderEl.parentNode) {
+            loaderEl.parentNode.removeChild(loaderEl);
+          }
+        }, 600);
+      }
+    });
+
     // Start loading frame sequence
     this.loader.start();
   }

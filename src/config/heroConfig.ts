@@ -1,42 +1,41 @@
 /**
- * Hero Cinematic JPG Frame Animation Configuration
- * Single source of truth for frame count, FPS, and playback parameters.
+ * HERO ANIMATION CONFIGURATION
+ * 
+ * Central configuration object for the continuous cinematic JPG frame player.
+ * Easily adjust FPS, frame counts, paths, and caching parameters from here.
  */
 export interface HeroConfig {
-  /** Target playback frames per second (e.g. 24, 30, 60) */
-  fps: number;
+  /** Directory containing the frame images */
+  frameDirectory: string;
   /** Total number of frames in the sequence */
   totalFrames: number;
-  /** Frame numbering start index (1 for frame-0001) */
+  /** 1-based start index of the frame filenames */
   startIndex: number;
-  /** Function to resolve the URL for a given 1-based frame index */
-  getFrameUrl: (index: number) => string;
-  /** Number of initial frames required before starting playback */
-  initialPreloadCount: number;
-  /** Max concurrent background image downloads */
-  concurrency: number;
-  /** Native video/image aspect ratio (1920 / 1080) */
-  aspectRatio: number;
-  /** Autoplay without user interaction */
+  /** Playback speed in frames per second */
+  fps: number;
+  /** Autoplay on page load without user interaction */
   autoplay: boolean;
-  /** Continuous seamless loop */
+  /** Seamlessly loop back to frame 1 upon reaching the last frame */
   loop: boolean;
+  /** Number of initial frames to burst preload before beginning playback */
+  initialPreloadCount: number;
+  /** Number of concurrent background network requests */
+  concurrency: number;
+  /** Function resolving frame index to static asset URL */
+  getFrameUrl: (index: number) => string;
 }
 
 export const HERO_CONFIG: HeroConfig = {
-  // === PLAYBACK SPEED CONFIGURATION (Change speed here) ===
-  fps: 30,
-
-  // === FRAME SEQUENCE DEFINITION ===
+  frameDirectory: '/frames/',
   totalFrames: 710,
   startIndex: 1,
-  getFrameUrl: (index: number) => `/frames/frame-${String(index).padStart(4, '0')}.jpg`,
-
-  // === PRELOADING & PERFORMANCE TUNING ===
-  initialPreloadCount: 30, // Preload ~1 second of video before starting playback
-  concurrency: 6, // Parallel network streaming slots
-  aspectRatio: 1920 / 1080, // 16:9 HD standard
-
+  fps: 30,
   autoplay: true,
   loop: true,
+  initialPreloadCount: 30,
+  concurrency: 6,
+  getFrameUrl: (index: number): string => {
+    const padded = String(index).padStart(4, '0');
+    return `/frames/frame-${padded}.jpg`;
+  },
 };

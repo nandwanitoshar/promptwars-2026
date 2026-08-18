@@ -7,6 +7,12 @@ export function createHeroUI(): HTMLElement {
   overlayContainer.className = 'hero-ui-layer';
 
   overlayContainer.innerHTML = `
+    <!-- Minimal Premium Initial Loading State (Fades out when Frame 1 is ready) -->
+    <div class="hero-initial-loader" id="hero-loader" aria-hidden="true">
+      <div class="loader-pulse"></div>
+      <span class="loader-text">AI SYSTEM INITIALIZING</span>
+    </div>
+
     <!-- Main Hero Content -->
     <div class="hero-content-wrapper">
       <div class="hero-content">
@@ -33,7 +39,7 @@ export function createHeroUI(): HTMLElement {
 
         <!-- CTA Action Buttons -->
         <div class="hero-actions">
-          <button class="btn btn-primary" id="hero-start-journey-btn">
+          <button class="btn btn-primary" id="hero-start-journey-btn" aria-label="Start Your Journey">
             <span class="btn-glow"></span>
             <span class="btn-text">Start Your Journey</span>
             <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -41,7 +47,7 @@ export function createHeroUI(): HTMLElement {
             </svg>
           </button>
 
-          <a href="#dashboard" class="btn btn-secondary" id="hero-explore-demo-btn">
+          <a href="#dashboard" class="btn btn-secondary" id="hero-explore-demo-btn" aria-label="Explore Simulation">
             <svg class="btn-icon-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="5 3 19 12 5 21 5 3"/>
             </svg>
@@ -50,7 +56,7 @@ export function createHeroUI(): HTMLElement {
         </div>
 
         <!-- Ambient Status HUD Pill -->
-        <div class="hero-hud-pill">
+        <div class="hero-hud-pill" aria-label="Engine Status Indicator">
           <div class="hud-item">
             <span class="hud-dot active"></span>
             <span class="hud-label">NEURAL MATRIX ACTIVE</span>
@@ -58,7 +64,7 @@ export function createHeroUI(): HTMLElement {
           <div class="hud-divider"></div>
           <div class="hud-item">
             <span class="hud-metric">710 FRAMES</span>
-            <span class="hud-sub">CONTINUOUS CINEMATIC</span>
+            <span class="hud-sub">CINEMATIC SEQUENCE</span>
           </div>
           <div class="hud-divider"></div>
           <div class="hud-item">

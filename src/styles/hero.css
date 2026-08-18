@@ -7,9 +7,9 @@
   width: 100vw;
   height: 100vh;
   height: 100svh;
-  min-height: 560px;
+  min-height: 600px;
   overflow: hidden;
-  background-color: var(--bg-primary);
+  background-color: var(--bg-primary, #030712);
 }
 
 .hero-cinematic-container {
@@ -19,7 +19,7 @@
   overflow: hidden;
 }
 
-/* Layer 1: Cinematic Canvas (Background Video Animation) */
+/* Layer 1: Cinematic Canvas (Continuous Autoplay Background Video Animation) */
 .cinematic-canvas {
   position: absolute;
   top: 0;
@@ -31,7 +31,7 @@
   display: block;
 }
 
-/* Layer 2: Cinematic Gradients & Edge Vignette */
+/* Layer 2: Subtle Cinematic Gradient & Edge Vignette */
 .hero-cinematic-overlay {
   position: absolute;
   inset: 0;
@@ -39,10 +39,10 @@
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(3, 7, 18, 0.55) 0%,
-    rgba(3, 7, 18, 0.1) 40%,
-    rgba(3, 7, 18, 0.2) 65%,
-    rgba(3, 7, 18, 0.8) 100%
+    rgba(10, 10, 11, 0.6) 0%,
+    rgba(10, 10, 11, 0.15) 35%,
+    rgba(10, 10, 11, 0.25) 65%,
+    rgba(10, 10, 11, 0.85) 100%
   );
 }
 
@@ -53,20 +53,20 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse at center,
-    transparent 40%,
-    rgba(3, 7, 18, 0.3) 75%,
-    rgba(3, 7, 18, 0.7) 100%
+    transparent 45%,
+    rgba(10, 10, 11, 0.3) 75%,
+    rgba(10, 10, 11, 0.75) 100%
   );
 }
 
-/* Layer 3: UI Content & Navigation Layer */
+/* Layer 3: UI Content & Typography Layer */
 .hero-ui-layer {
   position: absolute;
   inset: 0;
   z-index: 3;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   pointer-events: none; /* Let clicks pass through except on interactive children */
 }
 
@@ -78,8 +78,7 @@
   max-width: 1380px;
   width: 100%;
   margin: 0 auto;
-  padding: 0 2rem;
-  padding-bottom: 2rem;
+  padding: 5.5rem 2rem 2.5rem;
 }
 
 .hero-content {
@@ -88,6 +87,61 @@
   flex-direction: column;
   align-items: flex-start;
   pointer-events: auto;
+  animation: heroFadeInOnce 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroFadeInOnce {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Minimal Premium Initial Loading State */
+.hero-initial-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background-color: rgba(10, 10, 11, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
   opacity: 1;
-  transform: translateY(0);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.hero-initial-loader.fade-out {
+  opacity: 0;
+}
+
+.loader-pulse {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 242, 254, 0.2);
+  border-top-color: #00f2fe;
+  animation: loaderSpin 0.8s linear infinite;
+}
+
+@keyframes loaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader-text {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #00e5ff;
+  text-transform: uppercase;
 }
