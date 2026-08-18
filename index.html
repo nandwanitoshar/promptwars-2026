@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <meta name="theme-color" content="#0d1516" />
+    <title>LifeGuide AI — Clarity from Confusion</title>
+
+    <!-- Tailwind CSS with Forms and Container Queries plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind Configuration matching Google Stitch Design Tokens -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#00363d",
+              "primary-container": "#00e5ff",
+              "primary": "#c3f5ff",
+              "surface-variant": "#2e3638",
+              "surface-container-low": "#151d1e",
+              "on-tertiary-fixed": "#1b1b1d",
+              "on-secondary": "#2f3132",
+              "error-container": "#93000a",
+              "surface-container-high": "#242b2d",
+              "surface-dim": "#0d1516",
+              "on-tertiary-container": "#59595b",
+              "tertiary-fixed": "#e4e2e4",
+              "surface": "#0d1516",
+              "surface-bright": "#333a3c",
+              "on-background": "#dce4e5",
+              "on-secondary-fixed-variant": "#454749",
+              "surface-container": "#192122",
+              "on-tertiary-fixed-variant": "#474649",
+              "on-secondary-fixed": "#1a1c1d",
+              "secondary": "#c6c6c8",
+              "inverse-primary": "#006875",
+              "on-primary-fixed": "#001f24",
+              "tertiary-fixed-dim": "#c8c6c8",
+              "on-error-container": "#ffdad6",
+              "surface-container-highest": "#2e3638",
+              "primary-fixed": "#9cf0ff",
+              "error": "#ffb4ab",
+              "tertiary": "#efecef",
+              "on-tertiary": "#303032",
+              "on-primary-fixed-variant": "#004f58",
+              "surface-tint": "#00daf3",
+              "background": "#0d1516",
+              "secondary-container": "#454749",
+              "tertiary-container": "#d2d0d2",
+              "on-secondary-container": "#b4b5b7",
+              "primary-fixed-dim": "#00daf3",
+              "on-surface": "#dce4e5",
+              "on-primary-container": "#00626e",
+              "outline": "#849396",
+              "secondary-fixed": "#e2e2e4",
+              "surface-container-lowest": "#080f11",
+              "on-surface-variant": "#bac9cc",
+              "outline-variant": "#3b494c",
+              "inverse-on-surface": "#2a3233",
+              "secondary-fixed-dim": "#c6c6c8",
+              "inverse-surface": "#dce4e5",
+              "on-error": "#690005"
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "2xl": "1rem",
+              "3xl": "1.5rem",
+              "full": "9999px"
+            },
+            spacing: {
+              "gutter": "24px",
+              "xs": "4px",
+              "sm": "12px",
+              "lg": "48px",
+              "base": "8px",
+              "xl": "80px",
+              "2xl": "120px",
+              "margin-mobile": "16px",
+              "margin-desktop": "64px",
+              "md": "24px"
+            },
+            fontFamily: {
+              "headline-md": ["Outfit", "sans-serif"],
+              "display-xl": ["Outfit", "sans-serif"],
+              "label-sm": ["Inter", "sans-serif"],
+              "headline-lg": ["Outfit", "sans-serif"],
+              "label-md": ["Inter", "sans-serif"],
+              "body-lg": ["Inter", "sans-serif"],
+              "headline-lg-mobile": ["Outfit", "sans-serif"],
+              "body-md": ["Inter", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Application Stylesheets -->
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/hero.css" />
+    <link rel="stylesheet" href="/src/styles/ui.css" />
+    <link rel="stylesheet" href="/src/styles/stitch.css" />
+  </head>
+  <body class="font-body-md text-body-md antialiased relative bg-[#0A0A0B] text-[#dce4e5] overflow-x-hidden">
+    <!-- Ambient Background Lighting -->
+    <div class="ambient-glow -top-32 -left-32"></div>
+    <div class="ambient-glow top-[1400px] -right-32 bg-[radial-gradient(circle,rgba(0,104,117,0.15)_0%,rgba(10,10,11,0)_70%)]"></div>
+
+    <!-- ==========================================================================
+         1. GOOGLE STITCH SINGLE UNIFIED TOP NAVBAR
+         ========================================================================== -->
+    <nav class="fixed top-0 w-full z-50 bg-surface/75 backdrop-blur-xl border-b border-outline-variant/20 shadow-lg" role="navigation" aria-label="Main Navigation">
+      <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-3 max-w-[1440px] mx-auto">
+        <a href="#hero" class="flex items-center gap-2 group" aria-label="LifeGuide AI Home">
+          <div class="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary-container group-hover:scale-105 transition-transform duration-200">
+            <span class="material-symbols-outlined text-2xl">psychology</span>
+          </div>
+          <span class="font-headline-md text-xl md:text-2xl font-bold text-primary tracking-tight">LifeGuide <span class="text-primary-container">AI</span></span>
+        </a>
+
+        <div class="hidden md:flex gap-8 items-center">
+          <a class="text-primary font-semibold border-b-2 border-primary-container pb-1 transition-colors duration-200" href="#hero">Home</a>
+          <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#how-it-works">How It Works</a>
+          <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#problem">The Problem</a>
+          <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#dashboard">Dashboard</a>
+          <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#compare">Compare</a>
+          <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#ai-assistant">AI Copilot</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button id="nav-sign-in-btn" class="text-on-surface font-medium hover:text-primary transition-colors hidden sm:block">Sign In</button>
+          <button id="nav-get-started-btn" class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md text-sm font-semibold hover:bg-primary transition-all duration-300 shadow-[0_0_20px_rgba(0,229,255,0.3)] hover:shadow-[0_0_28px_rgba(0,229,255,0.5)] active:scale-95">
+            Get Started
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==========================================================================
+         2. ANTIGRAVITY CONTINUOUS CINEMATIC HERO SECTION
+         (Autonomous 710-Frame Canvas Engine • Autoplay • Seamless Loop • Zero Scroll)
+         ========================================================================== -->
+    <section id="hero" class="hero-section" aria-label="Cinematic Hero Section">
+      <!-- Dynamically initialized by CinematicHero in main.ts -->
+    </section>
+
+    <!-- Main Stitch Content Container -->
+    <main id="main-content" class="relative z-10">
+
+      <!-- ==========================================================================
+           3. VISUAL REPRESENTATION: CONFUSION -> AI CORE -> CLARITY
+           ========================================================================== -->
+      <section class="py-16 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto">
+        <div class="w-full max-w-5xl mx-auto relative reveal">
+          <div class="glass-panel rounded-3xl p-8 md:p-12 relative overflow-hidden border border-outline-variant/30">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface-container-low/80 z-10 pointer-events-none"></div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 relative z-20">
+              <!-- Confusion Side -->
+              <div class="flex-1 flex flex-col items-center text-center opacity-75">
+                <div class="w-16 h-16 rounded-2xl bg-error-container/20 border border-error/30 flex items-center justify-center mb-4">
+                  <span class="material-symbols-outlined text-error text-3xl">device_hub</span>
+                </div>
+                <h3 class="font-headline-md text-2xl text-on-surface mb-2 font-bold">The Confusion</h3>
+                <p class="font-label-sm text-on-surface-variant max-w-xs">Overwhelming options, conflicting opinions, and unclear trade-offs across careers, education, and finances.</p>
+              </div>
+
+              <!-- AI Core -->
+              <div class="flex-none relative w-52 h-52 flex items-center justify-center">
+                <div class="absolute inset-0 border-2 border-dashed border-primary-container/40 rounded-full animate-[spin_20s_linear_infinite]"></div>
+                <div class="absolute inset-4 border border-primary/30 rounded-full animate-[spin_12s_linear_infinite_reverse]"></div>
+                <div class="w-28 h-28 bg-primary-container/15 border border-primary-container/50 rounded-full flex flex-col items-center justify-center shadow-[0_0_60px_rgba(0,229,255,0.35)]">
+                  <span class="material-symbols-outlined text-primary-container text-5xl">psychology</span>
+                  <span class="font-mono text-[10px] tracking-widest text-primary-container font-bold mt-1">AI CORE</span>
+                </div>
+              </div>
+
+              <!-- Clarity Side -->
+              <div class="flex-1 flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-2xl bg-primary-container/20 border border-primary-container/40 flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(0,229,255,0.2)]">
+                  <span class="material-symbols-outlined text-primary-container text-3xl">route</span>
+                </div>
+                <h3 class="font-headline-md text-2xl text-on-surface mb-2 font-bold text-glow">The Clarity</h3>
+                <p class="font-label-sm text-on-surface-variant max-w-xs">A unified, personalized roadmap with sequenced milestones and clear justification for every step.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           4. THE PROBLEM SECTION (6 Interactive Glass Cards)
+           ========================================================================== -->
+      <section id="problem" class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest/60 relative">
+        <div class="max-w-[1440px] mx-auto">
+          <div class="text-center mb-16 reveal">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-error-container/20 border border-error/30 mb-4">
+              <span class="material-symbols-outlined text-error text-sm">warning</span>
+              <span class="font-mono text-xs text-error uppercase tracking-widest font-bold">Decision Fatigue</span>
+            </div>
+            <h2 class="font-headline-lg text-4xl md:text-5xl font-bold text-on-surface mb-4">The Problem</h2>
+            <p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Too many choices. No clear direction. Navigating life decisions blindly creates chronic stress and missed potential.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Card 1: Career Choices -->
+            <div class="glass-card rounded-2xl p-6 reveal">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-error-container/25 border border-error/30 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">work</span>
+                </div>
+                <h3 class="font-headline-md text-xl font-bold text-on-surface">Career Choices</h3>
+              </div>
+              <ul class="space-y-2.5 text-on-surface-variant font-label-md text-sm">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Software Engineer</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> AI / Machine Learning Engineer</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Product Designer</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Tech Entrepreneur</li>
+              </ul>
+            </div>
+
+            <!-- Card 2: Education -->
+            <div class="glass-card rounded-2xl p-6 reveal" style="transition-delay: 0.1s;">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-primary-container/20 border border-primary-container/40 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">school</span>
+                </div>
+                <h3 class="font-headline-md text-xl font-bold text-on-surface">Education</h3>
+              </div>
+              <ul class="space-y-2.5 text-on-surface-variant font-label-md text-sm">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> 4-Year University vs Bootcamps</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Self-Directed Specializations</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Industry Certifications</li>
+              </ul>
+            </div>
+
+            <!-- Card 3: Finances -->
+            <div class="glass-card rounded-2xl p-6 reveal" style="transition-delay: 0.2s;">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-primary-fixed/20 border border-primary-fixed/40 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">payments</span>
+                </div>
+                <h3 class="font-headline-md text-xl font-bold text-on-surface">Finances</h3>
+              </div>
+              <ul class="space-y-2.5 text-on-surface-variant font-label-md text-sm">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Current Income & Runway</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Education Cost vs Projected ROI</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Emergency Savings Buffer</li>
+              </ul>
+            </div>
+
+            <!-- Card 4: Skills -->
+            <div class="glass-card rounded-2xl p-6 reveal">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-tertiary-container/20 border border-tertiary/40 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">code</span>
+                </div>
+                <h3 class="font-headline-md text-xl font-bold text-on-surface">Skill Acquisition</h3>
+              </div>
+              <ul class="space-y-2.5 text-on-surface-variant font-label-md text-sm">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Core Coding & System Design</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Applied AI, LLMs & Pipelines</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Strategic Communication & Leadership</li>
+              </ul>
+            </div>
+
+            <!-- Card 5: Time Constraints -->
+            <div class="glass-card rounded-2xl p-6 reveal" style="transition-delay: 0.1s;">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-surface-tint/20 border border-surface-tint/40 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-surface-tint" style="font-variation-settings: 'FILL' 1;">schedule</span>
+                </div>
+                <h3 class="font-headline-md text-xl font-bold text-on-surface">Time Management</h3>
+              </div>
+              <ul class="space-y-2.5 text-on-surface-variant font-label-md text-sm">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Balancing Job, Studies & Projects</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> High-Leverage 30-Day Sprints</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Eliminating Low-ROI Distractions</li>
+              </ul>
+            </div>
+
+            <!-- Card 6: What's Happening -->
+            <div class="glass-card rounded-2xl p-6 reveal border-error/30" style="transition-delay: 0.2s;">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-error/20 border border-error/40 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">error</span>
+                </div>
+                <h3 class="font-headline-md text-xl font-bold text-error">The Core Pitfall</h3>
+              </div>
+              <ul class="space-y-2.5 font-label-md text-sm text-error/90">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-error"></span> Paralyzing information overload</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-error"></span> Generic advice that ignores your constraints</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-error"></span> No unified trajectory or execution system</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           5. THE SOLUTION / HOW IT WORKS (4 Connected Stages)
+           ========================================================================== -->
+      <section id="how-it-works" class="py-24 px-margin-mobile md:px-margin-desktop relative">
+        <div class="max-w-[1440px] mx-auto">
+          <div class="text-center mb-16 reveal">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-container/15 border border-primary-container/30 mb-4">
+              <span class="material-symbols-outlined text-primary text-sm">auto_awesome</span>
+              <span class="font-mono text-xs text-primary-container uppercase tracking-widest font-bold">4-Step Neural Process</span>
+            </div>
+            <h2 class="font-headline-lg text-4xl md:text-5xl font-bold text-on-surface mb-4">The Solution</h2>
+            <p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Your life. Your plan. Your next step. Engineered for absolute clarity.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+            <!-- Connecting Laser Line -->
+            <div class="hidden md:block absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-primary-container/40 to-transparent -z-10 -translate-y-8"></div>
+
+            <!-- Step 1 -->
+            <div class="glass-panel rounded-2xl p-8 flex flex-col items-center text-center reveal relative group hover:border-primary-container/50">
+              <div class="w-16 h-16 rounded-2xl bg-surface-container-high border border-outline-variant/40 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(0,229,255,0.15)] group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-primary-container text-3xl">psychology</span>
+              </div>
+              <div class="text-primary-container font-headline-md text-xl font-bold mb-2">1. Understand</div>
+              <p class="text-on-surface-variant font-body-md text-sm">AI evaluates your strengths, priorities, timeline, and current constraints securely.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="glass-panel rounded-2xl p-8 flex flex-col items-center text-center reveal relative group hover:border-primary-container/50" style="transition-delay: 0.1s;">
+              <div class="w-16 h-16 rounded-2xl bg-surface-container-high border border-outline-variant/40 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(0,229,255,0.15)] group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-primary-container text-3xl">bar_chart</span>
+              </div>
+              <div class="text-primary-container font-headline-md text-xl font-bold mb-2">2. Analyze</div>
+              <p class="text-on-surface-variant font-body-md text-sm">Simulates thousands of trajectories, trade-offs, financial impacts, and skill requirements.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="glass-panel rounded-2xl p-8 flex flex-col items-center text-center reveal relative group hover:border-primary-container/50" style="transition-delay: 0.2s;">
+              <div class="w-16 h-16 rounded-2xl bg-surface-container-high border border-outline-variant/40 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(0,229,255,0.15)] group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-primary-container text-3xl">format_list_numbered</span>
+              </div>
+              <div class="text-primary-container font-headline-md text-xl font-bold mb-2">3. Prioritize</div>
+              <p class="text-on-surface-variant font-body-md text-sm">Cuts through noise to isolate the single highest-impact action you should take today.</p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="glass-panel rounded-2xl p-8 flex flex-col items-center text-center reveal relative group hover:border-primary-container/50" style="transition-delay: 0.3s;">
+              <div class="w-16 h-16 rounded-2xl bg-surface-container-high border border-outline-variant/40 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(0,229,255,0.15)] group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-primary-container text-3xl">explore</span>
+              </div>
+              <div class="text-primary-container font-headline-md text-xl font-bold mb-2">4. Guide</div>
+              <p class="text-on-surface-variant font-body-md text-sm">Delivers an actionable 1-year phased roadmap with real-time adaptation and coaching.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           6. INTERACTIVE PERSONALIZED DECISION DASHBOARD (Stitch Source)
+           ========================================================================== -->
+      <section id="dashboard" class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest/80 relative">
+        <div class="max-w-[1440px] mx-auto">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4 reveal">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/15 border border-primary-container/30 mb-3">
+                <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                <span class="font-mono text-xs text-primary-container font-bold">LIVE INTELLIGENCE DASHBOARD</span>
+              </div>
+              <h2 class="font-headline-lg text-3xl md:text-4xl font-bold text-on-surface">Personalized Trajectory Dashboard</h2>
+            </div>
+            <button id="dashboard-refresh-btn" class="flex items-center gap-2 px-4 py-2 rounded-xl glass-panel text-sm font-semibold text-primary hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-base">sync</span> Re-Run Simulation
+            </button>
+          </div>
+
+          <!-- Dashboard Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left: Recommended Path & Fit Score -->
+            <div class="glass-panel rounded-3xl p-6 lg:p-8 flex flex-col justify-between reveal">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="font-mono text-xs tracking-wider text-on-surface-variant uppercase">Recommended Target</span>
+                  <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold font-mono">92% FIT SCORE</span>
+                </div>
+                <h3 class="font-headline-md text-2xl font-bold text-primary-container mb-2">AI Systems Engineer</h3>
+                <p class="text-on-surface-variant text-sm mb-6 leading-relaxed">
+                  Matches your strong software background, rapid problem-solving aptitude, and optimal compensation-to-effort ratio.
+                </p>
+
+                <!-- Key Metrics Grid -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                  <div class="bg-surface-container-high/60 rounded-xl p-4 border border-outline-variant/20">
+                    <span class="text-xs text-on-surface-variant block mb-1">Time to Target</span>
+                    <span class="text-lg font-bold text-white font-mono">6 Months</span>
+                  </div>
+                  <div class="bg-surface-container-high/60 rounded-xl p-4 border border-outline-variant/20">
+                    <span class="text-xs text-on-surface-variant block mb-1">Salary Trajectory</span>
+                    <span class="text-lg font-bold text-primary-container font-mono">$165k - $210k</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI Reasoning Badges -->
+              <div class="space-y-2 border-t border-outline-variant/20 pt-4">
+                <div class="flex items-center gap-2 text-xs text-on-surface">
+                  <span class="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+                  <span>Leverages existing Python & TypeScript experience</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-on-surface">
+                  <span class="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+                  <span>Highest hiring market velocity in your region</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-on-surface">
+                  <span class="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+                  <span>Zero mandatory degree re-enrollment required</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Phased Roadmap Timeline (Spans 2 columns) -->
+            <div class="glass-panel rounded-3xl p-6 lg:p-8 lg:col-span-2 reveal" style="transition-delay: 0.1s;">
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="font-headline-md text-xl font-bold text-on-surface flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary-container">timeline</span>
+                  Phase-by-Phase Execution Roadmap
+                </h3>
+                <span class="font-mono text-xs text-primary-container font-bold">CURRENT STATUS: SPRINT 1</span>
+              </div>
+
+              <!-- Timeline Steps -->
+              <div class="space-y-6">
+                <!-- Milestone 1: NOW -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-high/50 border border-primary-container/40 relative">
+                  <div class="w-10 h-10 rounded-xl bg-primary-container/20 border border-primary-container flex items-center justify-center text-primary-container font-mono font-bold text-sm shrink-0">
+                    01
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                      <h4 class="font-bold text-white text-base">NOW: Core Foundations & AI Agent Architecture</h4>
+                      <span class="text-xs font-mono text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-full">ACTIVE</span>
+                    </div>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">
+                      Complete hands-on projects with LangChain, LangGraph, and Vector DBs. Build 2 production portfolio integrations.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Milestone 2: 30 DAYS -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface-container/40 border border-outline-variant/20">
+                  <div class="w-10 h-10 rounded-xl bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-on-surface-variant font-mono font-bold text-sm shrink-0">
+                    02
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                      <h4 class="font-bold text-white text-base">30 DAYS: Distributed RAG & LLM Fine-Tuning</h4>
+                      <span class="text-xs font-mono text-on-surface-variant">UPCOMING</span>
+                    </div>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">
+                      Implement hybrid search, evaluate retrieval precision, and fine-tune open-weights models (Llama 3, Mistral).
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Milestone 3: 3 MONTHS -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface-container/40 border border-outline-variant/20">
+                  <div class="w-10 h-10 rounded-xl bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-on-surface-variant font-mono font-bold text-sm shrink-0">
+                    03
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                      <h4 class="font-bold text-white text-base">3 MONTHS: Technical Interviews & Network Positioning</h4>
+                      <span class="text-xs font-mono text-on-surface-variant">Q2 TARGET</span>
+                    </div>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">
+                      Simulate live AI systems design interviews, engage with specialized engineering hiring networks, and deploy live benchmarks.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           7. INTERACTIVE STRATEGY COMPARISON TOOL (Stitch Source)
+           ========================================================================== -->
+      <section id="compare" class="py-24 px-margin-mobile md:px-margin-desktop relative">
+        <div class="max-w-[1440px] mx-auto">
+          <div class="text-center mb-12 reveal">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-container/15 border border-primary-container/30 mb-4">
+              <span class="material-symbols-outlined text-primary text-sm">compare_arrows</span>
+              <span class="font-mono text-xs text-primary-container uppercase tracking-widest font-bold">Trade-Off Analysis</span>
+            </div>
+            <h2 class="font-headline-lg text-4xl md:text-5xl font-bold text-on-surface mb-4">Compare Career Pathways</h2>
+            <p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Toggle between recommended trajectories to inspect effort vs reward, salary ceilings, and time investments.</p>
+          </div>
+
+          <!-- Comparison Selector Tabs -->
+          <div class="flex justify-center gap-3 mb-10 flex-wrap reveal">
+            <button class="strategy-tab active px-6 py-3 rounded-full border border-outline-variant/30 font-label-md text-sm font-semibold" data-role="ai-engineer">
+              AI Engineer (Recommended)
+            </button>
+            <button class="strategy-tab px-6 py-3 rounded-full border border-outline-variant/30 font-label-md text-sm font-semibold text-on-surface-variant hover:text-white" data-role="data-scientist">
+              Data Scientist
+            </button>
+            <button class="strategy-tab px-6 py-3 rounded-full border border-outline-variant/30 font-label-md text-sm font-semibold text-on-surface-variant hover:text-white" data-role="product-designer">
+              Product Designer
+            </button>
+          </div>
+
+          <!-- Dynamic Comparison Content Container -->
+          <div id="comparison-card-container" class="glass-panel rounded-3xl p-8 lg:p-12 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+              <div>
+                <span class="text-xs font-mono text-primary-container uppercase tracking-wider block mb-1">Estimated Effort</span>
+                <div id="compare-effort" class="text-3xl font-bold text-white font-mono mb-2">Medium (6h/week)</div>
+                <p id="compare-effort-desc" class="text-sm text-on-surface-variant">High leverage using prior coding knowledge.</p>
+              </div>
+              <div>
+                <span class="text-xs font-mono text-primary-container uppercase tracking-wider block mb-1">Financial ROI (5-Year)</span>
+                <div id="compare-roi" class="text-3xl font-bold text-emerald-400 font-mono mb-2">+240% Growth</div>
+                <p id="compare-roi-desc" class="text-sm text-on-surface-variant">Fastest compound salary scaling trajectory.</p>
+              </div>
+              <div>
+                <span class="text-xs font-mono text-primary-container uppercase tracking-wider block mb-1">Skill Gap Coverage</span>
+                <div id="compare-gap" class="text-3xl font-bold text-primary-container font-mono mb-2">78% Complete</div>
+                <p id="compare-gap-desc" class="text-sm text-on-surface-variant">Only minor gaps in vector indexing & deployment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           8. INTERACTIVE GUIDED ONBOARDING MODAL
+           ========================================================================== -->
+      <div id="onboarding-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+        <div class="modal-content p-8 max-h-[90vh] overflow-y-auto">
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-outline-variant/20">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container text-2xl">auto_awesome</span>
+              <h3 id="onboarding-title" class="font-headline-md text-xl font-bold text-white">Generate Your Life Roadmap</h3>
+            </div>
+            <button id="close-onboarding-btn" class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-white" aria-label="Close dialog">
+              <span class="material-symbols-outlined text-lg">close</span>
+            </button>
+          </div>
+
+          <!-- Step Form -->
+          <form id="onboarding-form" class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-white mb-2">What is your primary goal right now?</label>
+              <select id="goal-select" class="w-full bg-surface-container-high border border-outline-variant/30 rounded-xl px-4 py-3 text-white text-sm focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+                <option value="career-pivot">Pivot into AI & High-Growth Tech</option>
+                <option value="skill-mastery">Accelerate Skills in Current Role</option>
+                <option value="founder">Launch an AI-Driven Startup / Product</option>
+                <option value="financial-clarity">Optimize Career for Financial Freedom</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-white mb-2">How many hours per week can you invest?</label>
+              <div class="grid grid-cols-3 gap-3">
+                <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-surface-container-high border border-outline-variant/20 cursor-pointer text-sm hover:border-primary-container">
+                  <input type="radio" name="hours" value="5-10" checked class="text-primary-container focus:ring-0" />
+                  <span>5-10 hrs</span>
+                </label>
+                <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-surface-container-high border border-outline-variant/20 cursor-pointer text-sm hover:border-primary-container">
+                  <input type="radio" name="hours" value="10-20" class="text-primary-container focus:ring-0" />
+                  <span>10-20 hrs</span>
+                </label>
+                <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-surface-container-high border border-outline-variant/20 cursor-pointer text-sm hover:border-primary-container">
+                  <input type="radio" name="hours" value="20+" class="text-primary-container focus:ring-0" />
+                  <span>20+ hrs</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-white mb-2">Current Career / Educational Background</label>
+              <input type="text" id="background-input" placeholder="e.g. Frontend developer with 2 years React experience" class="w-full bg-surface-container-high border border-outline-variant/30 rounded-xl px-4 py-3 text-white text-sm focus:border-primary-container focus:ring-1 focus:ring-primary-container" />
+            </div>
+
+            <button type="submit" class="w-full bg-primary-container text-on-primary-container py-3.5 rounded-xl font-bold text-sm hover:bg-primary transition-colors shadow-[0_0_25px_rgba(0,229,255,0.3)]">
+              Synthesize AI Roadmap ➔
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==========================================================================
+           9. INTERACTIVE AI COPILOT CHATBOT (Stitch AI Assistant)
+           ========================================================================== -->
+      <!-- Floating Trigger Button -->
+      <button id="chat-trigger-btn" class="chat-trigger-btn" aria-label="Open AI Copilot Assistant">
+        <span class="material-symbols-outlined text-2xl">chat</span>
+      </button>
+
+      <!-- Chat Drawer -->
+      <aside id="chat-drawer" class="chat-drawer glass-panel" aria-label="LifeGuide AI Copilot">
+        <div class="p-4 bg-surface-container-high/80 border-b border-outline-variant/20 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary-container">
+              <span class="material-symbols-outlined text-lg">smart_toy</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-white">LifeGuide Copilot</h4>
+              <span class="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ACTIVE GUIDANCE
+              </span>
+            </div>
+          </div>
+          <button id="close-chat-btn" class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-white" aria-label="Close chat">
+            <span class="material-symbols-outlined text-base">close</span>
+          </button>
+        </div>
+
+        <!-- Message List -->
+        <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
+          <div class="chat-bubble-ai p-3 max-w-[88%]">
+            Hello! I am your LifeGuide AI Copilot. Ask me anything about career trajectories, learning paths, or decision trade-offs.
+          </div>
+        </div>
+
+        <!-- Input Bar -->
+        <form id="chat-form" class="p-3 bg-surface-container-low/90 border-t border-outline-variant/20 flex gap-2">
+          <input type="text" id="chat-input" placeholder="Ask LifeGuide AI..." class="flex-1 bg-surface-container-high border border-outline-variant/30 rounded-xl px-3 py-2 text-xs text-white focus:border-primary-container focus:ring-0" />
+          <button type="submit" class="bg-primary-container text-on-primary-container px-3 py-2 rounded-xl font-bold hover:bg-primary transition-colors flex items-center justify-center">
+            <span class="material-symbols-outlined text-sm">send</span>
+          </button>
+        </form>
+      </aside>
+
+    </main>
+
+    <!-- ==========================================================================
+         10. GOOGLE STITCH FOOTER
+         ========================================================================== -->
+    <footer class="bg-surface-dim border-t border-outline-variant/10 py-12 relative z-10">
+      <div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-2xl">psychology</span>
+          <span class="font-headline-md text-xl font-bold text-primary">LifeGuide AI</span>
+        </div>
+        <p class="font-body-md text-on-surface-variant text-xs md:text-sm">
+          © 2026 LifeGuide AI. Empowering enlightened perspective through responsible decision intelligence.
+        </p>
+        <div class="flex flex-wrap gap-4 font-label-sm text-xs">
+          <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">AI Ethics Statement</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Main Module Script -->
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
